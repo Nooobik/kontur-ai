@@ -12,8 +12,8 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const API_KEY = process.env.API_KEY;
-const API_URL = process.env.API_URL || 'https://api.deepseek.com/chat/completions';
-const MODEL = process.env.MODEL || 'deepseek-chat';
+const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+const MODEL = process.env.MODEL || 'deepseek/deepseek-chat:free'; // Бесплатная модель
 
 app.post('/api/chat', async (req, res) => {
   try {
@@ -26,11 +26,13 @@ app.post('/api/chat', async (req, res) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${API_KEY}`
+        'Authorization': `Bearer ${API_KEY}`,
+        'HTTP-Referer': 'https://kontur-ai.onrender.com', // Обязательно для OpenRouter
+        'X-Title': 'KoHTypAI'
       },
       body: JSON.stringify({
         model: MODEL,
-        messages,
+        messages: messages,
         temperature: 0.8
       })
     });
